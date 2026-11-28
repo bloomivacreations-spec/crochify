@@ -27,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Home', view: 'home' },
     { label: 'Baby Crochet', view: 'category', categoryId: 'baby-crochet' },
     { label: 'Amigurumi', view: 'category', categoryId: 'amigurumi' },
-    { label: 'Christmas Crochet', view: 'category', categoryId: 'christmas-crochet' },
+    { label: 'Crochet Bags', view: 'category', categoryId: 'crochet-bags' },
     { label: 'Tutorials', view: 'tutorials' },
     { label: 'Free Patterns', view: 'free-patterns' },
   ];

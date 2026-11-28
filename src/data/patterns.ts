@@ -1,4 +1,8 @@
 import { Pattern } from '../types';
+import crochetMarketToteImg from '../assets/images/crochet_market_tote_1795878492725.jpg';
+import daisyGrannyBagImg from '../assets/images/daisy_granny_bag_1795878493530.jpg';
+import wovenCrossbodyBagImg from '../assets/images/woven_crossbody_bag_1795878493467.jpg';
+import raffiaBeachToteImg from '../assets/images/raffia_beach_tote_1795878495144.jpg';
 
 export const PATTERNS: Pattern[] = [
   {
@@ -3009,8 +3013,8 @@ export const PATTERNS: Pattern[] = [
     id: 'pat-lovable-loops-baby-santa-hat',
     slug: 'lovable-loops-classic-baby-santa-hat',
     title: 'Lovable Loops Classic Baby Santa Hat',
-    category: 'christmas-crochet',
-    subcategory: 'Santa Claus',
+    category: 'baby-crochet',
+    subcategory: 'Baby Hats & Bonnets',
     description: 'An iconic holiday stocking hat for baby featuring a tapered Christmas-red cone, stretchy white ribbed brim, and a fluffy snow-white pom-pom.',
     fullDescription: 'Celebrate baby’s first holiday season with the Lovable Loops Baby Santa Hat (designed by Melissa Hassler). Worked from the pointed apex down in joined rounds of double crochet, this festive hat gently flares into a relaxed, gently slouched stocking cap. The brim is finished in contrasting crisp white using textured front-post and back-post double crochet ribbing for a snug, gentle fit on tiny heads, and topped off with a giant fluffy faux-fur pom-pom. Perfect for Christmas card photos, family holiday gatherings, and newborn milestone portraits. Sized across 3 infant stages: 0–3 months, 3–6 months, and 6–12 months.',
     isPremium: false,
@@ -3123,7 +3127,7 @@ export const PATTERNS: Pattern[] = [
     ],
     featured: true,
     trending: true,
-    seasonal: 'christmas',
+    seasonal: 'winter',
     rating: 4.99,
     reviewCount: 478,
     pdfPageCount: 3,
@@ -3131,138 +3135,224 @@ export const PATTERNS: Pattern[] = [
     dateAdded: '2026-11-12'
   },
   {
-    id: 'pat-4',
-    slug: 'nostalgic-frosted-snowflake-baubles',
-    title: 'Nostalgic Frosted Snowflake Baubles',
-    category: 'christmas-crochet',
-    subcategory: 'Christmas Ornaments',
-    description: 'Delicate lace snowflake ornaments with wooden bead accents and vintage rose and ivory details for a cozy festive tree.',
-    fullDescription: 'Add nostalgic timeless beauty to your Christmas tree. This pattern includes 3 coordinating lace bauble motifs: the Winter Rose Star, the Frosted Pine Medallion, and the Starlight Sphere. Perfect for holiday gifting, wreath embellishments, or tree styling.',
+    id: 'pat-bag-french-market-tote',
+    slug: 'french-linen-mesh-market-tote',
+    title: 'French Linen Mesh Market Tote',
+    category: 'crochet-bags',
+    subcategory: 'Market Bags',
+    description: 'An effortless Parisian-style cotton mesh market tote with a sturdy oval single-crochet base and wide stretch-resistant shoulder straps.',
+    fullDescription: 'Craft your new everyday farmers-market companion with the French Linen Mesh Market Tote. Worked from the bottom up in unbleached 100% cotton yarn, this spacious carryall pairs a solid, structured oval base with breezy double-crochet filet mesh sides that expand comfortably for fresh blooms, groceries, or beach reads. Finished with reinforced thermal single-crochet straps designed to resist stretching even when fully loaded.',
     isPremium: false,
     difficulty: 'Easy',
-    estimatedTime: '1 - 2 hours per ornament',
-    hookSize: '2.25 mm (US Steel 1)',
-    yarnWeight: 'Fingering / Lace (#1)',
-    yarnDetails: '50g Mercerized Crochet Cotton Thread in Ecru & Vintage Dusty Rose',
-    gauge: 'Round 1-3 = 4 cm (1.5 inches) diameter',
-    finishedSize: 'Ornament diameter: 8 cm to 10 cm',
+    estimatedTime: '4 - 5 hours',
+    hookSize: '4.5 mm (US G+/7)',
+    yarnWeight: 'Worsted / Aran Cotton (#4)',
+    yarnDetails: '220g 100% Combed Cotton Worsted Yarn (e.g., Lily Sugar’n Cream or Drops Paris) in Natural Linen Cream',
+    gauge: '16 sc x 18 rows = 10 x 10 cm (4 x 4 inches) on solid base',
+    finishedSize: '36 cm wide x 34 cm tall (14" x 13.5") excluding straps; strap drop 26 cm (10")',
     materials: [
-      '50g Size 10 or 3-ply Mercerized Cotton in Ecru White & Rose',
-      '2.25 mm crochet hook',
-      'Natural wooden beads (12mm and 8mm)',
-      'Natural jute twine or gold metallic embroidery cord for hanging',
-      'Stiffy fabric stiffener or sugar water starch for blocking'
+      '220g (approx. 360 yds) 100% Cotton Worsted (#4) yarn in Natural Linen Cream',
+      '4.5 mm (US G+/7) crochet hook',
+      '4 locking stitch markers for strap placement',
+      'Tapestry needle and optional leather "Handmade" label'
     ],
     abbreviations: [
-      { abbr: 'mr', name: 'Magic Ring', meaning: 'Adjustable loop ring' },
-      { abbr: 'ch-sp', name: 'Chain Space', meaning: 'Space formed by chains in previous row' },
-      { abbr: 'tr', name: 'Treble Crochet', meaning: 'Yarn over twice, insert hook, pull loop, [yo, pull 2] 3 times' },
-      { abbr: 'picot', name: 'Picot Stitch', meaning: 'Ch 3, sl st into first ch' }
+      { abbr: 'ch', name: 'Chain', meaning: 'Standard chain stitch' },
+      { abbr: 'sc', name: 'Single Crochet', meaning: 'Insert hook, yarn over, pull up loop, yarn over, pull through 2 loops' },
+      { abbr: 'dc', name: 'Double Crochet', meaning: 'Yarn over, insert hook, pull up loop, [yo, pull through 2 loops] twice' },
+      { abbr: 'sl st', name: 'Slip Stitch', meaning: 'Insert hook, yarn over, pull through stitch and loop on hook' },
+      { abbr: 'ch-sp', name: 'Chain Space', meaning: 'Open mesh space formed by chaining between stitches' }
     ],
     instructions: [
       {
-        sectionTitle: 'Winter Snowflake Motif',
-        notes: 'Work in joined rounds with slip stitch to top of starting chain.',
+        sectionTitle: 'Structured Oval Base',
+        notes: 'Worked in continuous oval rounds around both sides of the foundation chain so the bag sits flat.',
         steps: [
           {
             stepNumber: 1,
-            label: 'Round 1 (Core Star)',
-            instruction: 'Make MR, ch 4 (counts as dc + ch 1), [dc, ch 1] 11 times into ring. Sl st into 3rd ch of starting ch 4.',
-            stitchCount: '12 dc, 12 ch-1 spaces'
-          },
+            label: 'Foundation & Oval Expansion (Rounds 1–8)',
+            instruction: 'Ch 32. Work 3 sc in 2nd ch from hook, sc in next 29 chs, 3 sc in last ch; continue along opposite side with sc in next 29 chs (64 sc). Increase at both rounded ends by 6 sts each round for 7 more rounds until base measures approx. 12 cm x 32 cm (106 sc total).',
+            stitchCount: '106 sc'
+          }
+        ]
+      },
+      {
+        sectionTitle: 'Airy Filet Mesh Body & Reinforced Rim',
+        notes: 'Transition seamlessly into open lattice windows for lightweight stretch.',
+        steps: [
           {
             stepNumber: 2,
-            label: 'Round 2 (Petal Expansion)',
-            instruction: 'Sl st into first ch-1 sp. Ch 2, hdc in same space. Ch 2. *2 hdc in next ch-1 sp, ch 2; repeat from * around. Sl st to first hdc.',
-            stitchCount: '12 clusters of 2 hdc'
+            label: 'Mesh Body (Rounds 9–28)',
+            instruction: 'Ch 4 (counts as dc + ch 1), *skip 1 st, dc in next st, ch 1; rep from * around; join with sl st to 3rd ch of beg ch-4 (53 mesh windows). Repeat for 20 rounds until body reaches 28 cm tall.',
+            stitchCount: '53 mesh windows per round'
           },
           {
             stepNumber: 3,
-            label: 'Round 3 (Snowflake Points)',
-            instruction: 'Sl st to ch-2 sp. *Ch 1, in next sp work: (3 dc, ch 3, picot, ch 3, 3 dc), ch 1, sl st in next sp; repeat from * 6 times around to form 6 crystalline points.',
-            stitchCount: '6 star points'
-          },
-          {
-            stepNumber: 4,
-            label: 'Starching & Hanging Finials',
-            instruction: 'Pin out points on foam blocking board, apply starch solution, allow 24h to dry until rigid. Thread top cord through wooden beads with a hanging loop.',
-            stitchCount: 'Finished bauble'
+            label: 'Top Band & Stretch-Resistant Straps',
+            instruction: 'Work 4 rounds of tight sc around the upper rim (106 sc). Place markers symmetrically for two straps spaced 18 sts apart on front and back. For each strap, ch 62, skip 18 rim sts, anchor with sc, then work 3 rounds of sc + 1 final round of slip stitches along both strap edges for firm, comfortable shoulder handles.',
+            stitchCount: 'Finished market tote'
           }
         ]
       }
     ],
-    image: '/images/cat_christmas_crochet.jpg',
+    image: crochetMarketToteImg,
     galleryImages: [
-      '/images/cat_christmas_crochet.jpg'
+      crochetMarketToteImg
     ],
     featured: true,
     trending: true,
-    seasonal: 'christmas',
-    rating: 4.96,
-    reviewCount: 205,
+    seasonal: 'summer',
+    rating: 4.98,
+    reviewCount: 312,
     pdfPageCount: 6,
-    dateAdded: '2026-10-05'
+    dateAdded: '2026-11-28'
   },
   {
-    id: 'pat-5',
-    slug: 'miniature-dusty-rose-fir-tree',
-    title: 'Miniature Dusty Rose Fir Tree',
-    category: 'christmas-crochet',
-    subcategory: 'Christmas Trees',
-    description: 'Charming tiered tabletop Christmas tree with textured crocodile stitch branches, wooden base, and pearl bead snow.',
-    fullDescription: 'Bring Scandinavian holiday elegance to your mantelpiece. Crocheted in concentric tiered layers of dimensional petal stitches, this miniature Christmas tree stands upright on a natural beechwood spool base, crowned with a tiny crochet star.',
-    isPremium: true,
-    price: 4.90,
+    id: 'pat-bag-meadow-daisy-tote',
+    slug: 'meadow-daisy-granny-square-tote',
+    title: 'Meadow Daisy Granny Square Tote',
+    category: 'crochet-bags',
+    subcategory: 'Granny Square Bags',
+    description: 'A cheerful floral daisy granny square shoulder tote crafted in soft sage green, warm ivory, honey yellow, and dusty rose cotton yarn.',
+    fullDescription: 'Celebrate timeless handmade charm with the Meadow Daisy Granny Square Tote. Built from 19 plush floral daisy squares joined with neat flat braid seams in dusty rose, this square-silhouette shoulder bag carries books, yarn projects, or daily essentials with effortless vintage flair. Finished with a clean sage-green rim and dense ribbed double handles.',
+    isPremium: false,
     difficulty: 'Easy',
-    estimatedTime: '3 - 4 hours',
-    hookSize: '3.5 mm (US E/4)',
-    yarnWeight: 'Worsted / Aran (#4)',
-    yarnDetails: '80g Merino Aran Yarn in Dusty Rose and Frosted White',
-    gauge: '18 sc = 10 cm (4 inches)',
-    finishedSize: 'Height: 18 cm (7 inches)',
+    estimatedTime: '6 - 8 hours',
+    hookSize: '5.0 mm (US H/8)',
+    yarnWeight: 'Worsted / Medium Cotton (#4)',
+    yarnDetails: '100% Cotton Worsted Yarn: 100g Sage Green, 100g Warm Ivory, 80g Dusty Rose, and 40g Honey Gold',
+    gauge: 'Each 4-round Daisy Square = 11.5 x 11.5 cm (4.5" x 4.5") blocked',
+    finishedSize: '34 cm wide x 34 cm tall (13.5" x 13.5") with 28 cm (11") handle drop',
     materials: [
-      '80g Worsted Wool in Dusty Rose',
-      'Small wooden round slice / wood stand base (5 cm diameter)',
-      'Mini faux pearls (4mm) for ornaments',
-      'Craft glue or glue gun for mounting onto base',
-      '3.5 mm hook'
+      '100g Sage Green, 100g Warm Ivory, 80g Dusty Rose, and 40g Honey Gold cotton worsted yarn',
+      '5.0 mm (US H/8) crochet hook',
+      'Yarn tapestry needle and blocking mat with pins',
+      'Optional cotton fabric lining'
     ],
     abbreviations: [
-      { abbr: 'sc', name: 'Single Crochet', meaning: 'Single crochet' },
-      { abbr: 'dc', name: 'Double Crochet', meaning: 'Double crochet' },
-      { abbr: 'bpdc', name: 'Back Post Double Crochet', meaning: 'Work dc around the post from back to front' }
+      { abbr: 'mr', name: 'Magic Ring', meaning: 'Adjustable center loop' },
+      { abbr: 'cl', name: '3-dc Cluster', meaning: '3 double crochets joined together at top to form plump daisy petals' },
+      { abbr: 'dc', name: 'Double Crochet', meaning: 'Standard double crochet' },
+      { abbr: 'tr', name: 'Treble Crochet', meaning: 'Yarn over twice, insert hook, pull up loop, [yo, pull 2] 3 times' },
+      { abbr: 'sc', name: 'Single Crochet', meaning: 'Standard single crochet' }
     ],
     instructions: [
       {
-        sectionTitle: 'Conical Tree Core & Tier Ruffles',
-        notes: 'Work cone from top tip downwards, adding ruffle tiers in designated front loop ridges.',
+        sectionTitle: 'Daisy Granny Squares (Make 19)',
+        notes: '9 squares for the front panel, 9 squares for the back panel, plus optional side gusset or folded 13-square classic layout.',
         steps: [
           {
             stepNumber: 1,
-            label: 'Cone Base',
-            instruction: 'Ch 2, 4 sc in 2nd ch from hook. Increase by 2 sts every other round until reaching 36 stitches at base.',
-            stitchCount: '36 stitches'
+            label: 'Rounds 1–2: Daisy Center & Petals',
+            instruction: 'With Honey Gold, work 12 dc into MR; join and fasten off. Join Warm Ivory in any st; work 12 plump 3-dc petal clusters separated by ch 1 around; join and fasten off.',
+            stitchCount: '12 daisy petals'
           },
           {
             stepNumber: 2,
-            label: 'Branch Layering',
-            instruction: 'Working into front loops of designated tiers, crochet [sc, hdc, 3 dc, hdc, sc] scallops around each tier.',
-            stitchCount: '5 branch tiers'
+            label: 'Rounds 3–4: Sage & Dusty Rose Squaring',
+            instruction: 'Join Sage Green in any ch-1 sp; square the circle with (3 tr, ch 2, 3 tr) in 4 corners and two 3-dc groups along each side. Join Dusty Rose for Round 4 working classic granny clusters around all sides and corners.',
+            stitchCount: '11.5 cm floral square'
+          }
+        ]
+      },
+      {
+        sectionTitle: 'Joining & Sage Shoulder Straps',
+        notes: 'Whipstitch or flat slip-stitch join squares with RS facing for a crisp tailored grid.',
+        steps: [
+          {
+            stepNumber: 3,
+            label: 'Grid Assembly & Double Straps',
+            instruction: 'Join two 3x3 square panels along the left, right, and bottom edges. Work 2 rounds of sc in Sage Green along the top opening. Crochet two sturdy 6-stitch-wide sc straps (approx. 58 cm long) and stitch securely inside the top corners.',
+            stitchCount: 'Completed daisy tote'
           }
         ]
       }
     ],
-    image: '/images/cat_christmas_crochet.jpg',
+    image: daisyGrannyBagImg,
     galleryImages: [
-      '/images/cat_christmas_crochet.jpg'
+      daisyGrannyBagImg
+    ],
+    featured: true,
+    trending: true,
+    seasonal: 'spring',
+    rating: 4.99,
+    reviewCount: 248,
+    pdfPageCount: 8,
+    dateAdded: '2026-11-28'
+  },
+  {
+    id: 'pat-bag-riviera-crossbody',
+    slug: 'riviera-woven-crossbody-bag',
+    title: 'Riviera Woven Crossbody Bag',
+    category: 'crochet-bags',
+    subcategory: 'Crossbody Bags',
+    description: 'A minimalist structured crossbody bag in warm oatmeal cotton cord with dense woven texture, wooden toggle clasp, and braided strap.',
+    fullDescription: 'Elevate your everyday wardrobe with the Riviera Woven Crossbody Bag. Crocheted in sturdy 3mm braided cotton cord using the ultra-dense waistcoat/thermal single crochet stitch, this structured satchel holds its crisp rectangular silhouette without requiring plastic canvas. Complete with an integrated fold-over flap, hand-carved wooden toggle button loop, antique brass D-rings, and a thick braided cord crossbody strap.',
+    isPremium: true,
+    price: 5.50,
+    difficulty: 'Intermediate',
+    estimatedTime: '5 - 7 hours',
+    hookSize: '5.5 mm (US I/9)',
+    yarnWeight: 'Bulky Cotton Cord (#5 / 3mm Macramé Cord)',
+    yarnDetails: '250g (approx. 110m) 3mm Braided Cotton Cord in Warm Oatmeal Beige',
+    gauge: '12 sc x 14 rows = 10 x 10 cm (4 x 4 inches) in firm tension',
+    finishedSize: '23 cm wide x 19 cm tall x 7 cm deep (9" x 7.5" x 2.75")',
+    materials: [
+      '250g 3mm Braided Cotton Cord in Warm Oatmeal Beige',
+      '5.5 mm (US I/9) ergonomic crochet hook',
+      '1 wooden toggle button (40mm)',
+      '2 antique brass D-rings (20mm) and 2 swivel lobster clasps',
+      'Tapestry needle and scissors'
+    ],
+    abbreviations: [
+      { abbr: 'ch', name: 'Chain', meaning: 'Standard chain stitch' },
+      { abbr: 'sc', name: 'Single Crochet', meaning: 'Standard single crochet worked firmly' },
+      { abbr: 'blo', name: 'Back Loop Only', meaning: 'Work into back loop to create clean architectural crease lines' },
+      { abbr: 'sl st', name: 'Slip Stitch', meaning: 'Used for invisible round joins and reinforced flap edging' }
+    ],
+    instructions: [
+      {
+        sectionTitle: 'Structured Box Base & Body Walls',
+        notes: 'Work seamlessly from the rectangular base up so side walls stand upright on their own.',
+        steps: [
+          {
+            stepNumber: 1,
+            label: 'Base & Body Rounds',
+            instruction: 'Ch 24, work 4 oval rounds of sc (62 sts total). Work Round 5 strictly in BLO to define the crisp base edge. Work 19 rounds of firm sc in continuous spirals until bag body measures 18 cm tall.',
+            stitchCount: '62 sts per round'
+          }
+        ]
+      },
+      {
+        sectionTitle: 'Fold-Over Flap, Toggle Loop & Braided Strap',
+        notes: 'Flap extends directly from the back wall for seamless strength.',
+        steps: [
+          {
+            stepNumber: 2,
+            label: 'Flap & Toggle Closure',
+            instruction: 'Continue working back-and-forth in rows across the 26 back-panel stitches for 13 rows. Work a centered ch-8 toggle loop on the final row, then slip-stitch around the entire flap border. Sew the wooden toggle button centered on the front body.',
+            stitchCount: 'Structured flap complete'
+          },
+          {
+            stepNumber: 3,
+            label: 'D-Ring Tabs & Braided Crossbody Strap',
+            instruction: 'Crochet D-rings directly into both upper side gussets. Cut 6 strands of cotton cord (150 cm each), attach to swivel clasps, and work a tight 3-strand double-cord braid for a comfortable 115 cm crossbody strap.',
+            stitchCount: 'Completed crossbody satchel'
+          }
+        ]
+      }
+    ],
+    image: wovenCrossbodyBagImg,
+    galleryImages: [
+      wovenCrossbodyBagImg
     ],
     featured: false,
     trending: true,
-    seasonal: 'christmas',
-    rating: 4.92,
-    reviewCount: 97,
-    pdfPageCount: 8,
-    dateAdded: '2026-10-14'
+    seasonal: 'fall',
+    rating: 4.97,
+    reviewCount: 164,
+    pdfPageCount: 10,
+    dateAdded: '2026-11-28'
   },
   {
     id: 'pat-6',
@@ -3382,56 +3472,64 @@ export const PATTERNS: Pattern[] = [
     dateAdded: '2026-08-30'
   },
   {
-    id: 'pat-8',
-    slug: 'clementine-the-christmas-elf',
-    title: 'Clementine the Christmas Elf',
-    category: 'christmas-crochet',
-    subcategory: 'Christmas Elves',
-    description: 'A whimsical holiday elf amigurumi with curled pointy shoes, striped stockings, and a jingle bell cap.',
-    fullDescription: 'Clementine brings holiday charm to life with her cozy knitted scarf, striped stockings, and oversized floppy pom-pom hat. A joy to craft as an elf-on-the-shelf alternative or treasured holiday companion.',
+    id: 'pat-bag-coastal-raffia-tote',
+    slug: 'sunlit-coastal-raffia-beach-tote',
+    title: 'Sunlit Coastal Raffia Beach Tote',
+    category: 'crochet-bags',
+    subcategory: 'Beach Bags',
+    description: 'A spacious natural raffia straw beach tote featuring a reinforced oval base, textured shell-stitch body, and delicate scalloped rim.',
+    fullDescription: 'Designed for sun-drenched coastal escapes and effortless resort style, the Sunlit Coastal Raffia Beach Tote is crocheted from lightweight, water-resistant paper raffia yarn. A dense single-crochet lower basket transitions into alternating bands of airy crossed double crochets and scalloped shell borders, paired with double-thick woven handles strong enough for towels, sun hats, and vacation reads.',
     isPremium: true,
-    price: 5.50,
+    price: 5.90,
     difficulty: 'Intermediate',
-    estimatedTime: '7 - 9 hours',
-    hookSize: '2.75 mm (US C/2)',
-    yarnWeight: 'Sport / DK Cotton Blend (#2/#3)',
-    yarnDetails: 'Candy Cane Red, Forest Green, Biscuit Cream, and Snow White',
-    gauge: '24 sc x 26 rows = 10 x 10 cm',
-    finishedSize: '28 cm (11 inches) tall',
+    estimatedTime: '6 - 8 hours',
+    hookSize: '4.0 mm (US G/6)',
+    yarnWeight: 'Paper Raffia Ribbon (#3/#4)',
+    yarnDetails: '250g (approx. 500m) Natural Paper Raffia Yarn (e.g., Wool and the Gang Ra-Ra Raffia) in Desert Sand',
+    gauge: '15 sc x 17 rows = 10 x 10 cm (4 x 4 inches)',
+    finishedSize: '42 cm wide x 32 cm tall x 14 cm base depth (16.5" x 12.5" x 5.5")',
     materials: [
-      '50g Red, 50g Cream, 30g Forest Green sport cotton',
-      'Mini brass jingle bell (10mm)',
-      'Safety eyes 9mm',
-      'Fiberfill'
+      '250g Natural Paper Raffia yarn in Desert Sand',
+      '4.0 mm (US G/6) crochet hook',
+      'Locking stitch markers',
+      'Steam iron (low setting with pressing cloth) for shaping'
     ],
     abbreviations: [
       { abbr: 'sc', name: 'Single Crochet', meaning: 'Single crochet' },
-      { abbr: 'flo', name: 'Front Loop Only', meaning: 'Work into front loop' }
+      { abbr: 'dc', name: 'Double Crochet', meaning: 'Standard double crochet' },
+      { abbr: 'x-dc', name: 'Crossed Double Crochet', meaning: 'Skip 1 st, dc in next st, dc back into skipped st' },
+      { abbr: 'shell', name: '5-dc Scallop Shell', meaning: '5 dc worked into same stitch along top border' }
     ],
     instructions: [
       {
-        sectionTitle: 'Legs & Candy Cane Stripes',
-        notes: 'Change colors every 2 rounds without cutting yarn to carry colors neatly inside.',
+        sectionTitle: 'Reinforced Raffia Base & Lower Basket',
+        notes: 'Work smoothly without pulling raffia tightly to maintain even ribbon drape.',
         steps: [
           {
             stepNumber: 1,
-            label: 'Curled Elf Shoe',
-            instruction: 'Work from toe point backwards using short-row turning to create the characteristic curved elf toe.',
-            stitchCount: 'Shoe complete'
+            label: 'Oval Base & Basket Walls',
+            instruction: 'Ch 36 and work 10 oval rounds of sc (116 sts). Work 8 straight rounds of sc without increases to create the solid lower basket section.',
+            stitchCount: '116 sts'
+          },
+          {
+            stepNumber: 2,
+            label: 'Crossed Stitch Body & Scalloped Rim',
+            instruction: 'Alternate 2 rounds of crossed double crochet (x-dc) with 2 rounds of sc for 18 rounds. Finish the top edge with a continuous scalloped 5-dc shell border and attach two reinforced tubular raffia handles.',
+            stitchCount: 'Finished beach tote'
           }
         ]
       }
     ],
-    image: '/images/cat_christmas_crochet.jpg',
+    image: raffiaBeachToteImg,
     galleryImages: [
-      '/images/cat_christmas_crochet.jpg'
+      raffiaBeachToteImg
     ],
-    featured: false,
+    featured: true,
     trending: false,
-    seasonal: 'christmas',
-    rating: 4.91,
-    reviewCount: 84,
-    pdfPageCount: 12,
-    dateAdded: '2026-10-20'
+    seasonal: 'summer',
+    rating: 4.96,
+    reviewCount: 142,
+    pdfPageCount: 11,
+    dateAdded: '2026-11-28'
   }
 ];

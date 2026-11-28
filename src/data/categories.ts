@@ -1,4 +1,5 @@
 import { CategoryInfo } from '../types';
+import crochetMarketToteImg from '../assets/images/crochet_market_tote_1795878492725.jpg';
 
 export const CATEGORIES: CategoryInfo[] = [
   {
@@ -34,20 +35,20 @@ export const CATEGORIES: CategoryInfo[] = [
     ],
   },
   {
-    id: 'christmas-crochet',
-    title: 'Christmas Crochet',
-    shortDescription: 'Make the holidays extra special with handmade magic.',
+    id: 'crochet-bags',
+    title: 'Crochet Bags',
+    shortDescription: 'Stylish handmade totes, market bags, and everyday carryalls.',
     longDescription:
-      'Fill your home with festive warmth and nostalgia. Browse our signature heirloom Christmas ornaments, delicate lace snowflakes, miniature pine trees, cozy stocking patterns, and charming holiday elves designed to bring handmade holiday cheer year after year.',
-    image: '/images/cat_christmas_crochet.jpg',
+      'Carry handmade artistry wherever you go. Explore our curated collection of durable cotton market totes, retro granny square shoulder bags, minimalist crossbody pouches, structured raffia beach bags, and everyday carryalls crafted with clear instructions and sturdy strap techniques.',
+    image: crochetMarketToteImg,
     subcategories: [
-      'Santa Claus',
-      'Reindeer',
-      'Christmas Elves',
-      'Christmas Ornaments',
-      'Christmas Trees',
-      'Christmas Stockings',
-      'Festive Home Decor',
+      'Tote Bags',
+      'Market Bags',
+      'Crossbody Bags',
+      'Granny Square Bags',
+      'Clutches & Pouches',
+      'Beach Bags',
+      'Backpacks',
     ],
   },
   {

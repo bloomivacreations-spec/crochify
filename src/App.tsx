@@ -247,8 +247,8 @@ export default function App() {
             />
             <SeasonalSection
               onSelectSeasonal={(season) => {
-                if (season === 'christmas') {
-                  handleNavigate('category', 'christmas-crochet');
+                if (season === 'summer') {
+                  handleNavigate('category', 'crochet-bags');
                 } else if (season === 'spring' || season === 'winter') {
                   handleNavigate('category', 'baby-crochet');
                 } else {
@@ -267,9 +267,10 @@ export default function App() {
           </>
         )}
 
-        {/* Category Views: Baby Crochet, Amigurumi, Christmas Crochet */}
+        {/* Category Views: Baby Crochet, Amigurumi, Crochet Bags */}
         {currentView.startsWith('category-') && (
           <CategoryView
+            key={activeCategory.id}
             category={activeCategory}
             allCategories={CATEGORIES.filter((c) => c.id !== 'tutorials')}
             patterns={PATTERNS}

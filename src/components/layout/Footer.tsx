@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </span>
             </button>
             <p className="text-sm text-[#655158] leading-relaxed max-w-sm">
-              Your Creative World of Crochet. Dedicated to crafting heirloom baby garments, charming amigurumi friends, and festive holiday decor with detailed PDF patterns and masterclass tutorials.
+              Your Creative World of Crochet. Dedicated to crafting heirloom baby garments, charming amigurumi friends, and stylish handmade crochet bags with detailed PDF patterns and masterclass tutorials.
             </p>
             {/* Social Icons (Pinterest & Instagram) */}
             <div className="flex items-center gap-3 pt-2">
@@ -107,10 +107,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleNav('category', 'christmas-crochet')}
+                  onClick={() => handleNav('category', 'crochet-bags')}
                   className="hover:text-[#A65F73] transition-colors"
                 >
-                  Christmas Crochet
+                  Crochet Bags
                 </button>
               </li>
               <li>

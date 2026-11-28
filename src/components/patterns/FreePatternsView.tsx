@@ -90,7 +90,7 @@ export const FreePatternsView: React.FC<FreePatternsViewProps> = ({
                 <option value="All">All Categories</option>
                 <option value="baby-crochet">Baby Crochet</option>
                 <option value="amigurumi">Amigurumi</option>
-                <option value="christmas-crochet">Christmas Crochet</option>
+                <option value="crochet-bags">Crochet Bags</option>
               </select>
             </div>
 

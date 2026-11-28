@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import raffiaBeachToteImg from '../../assets/images/raffia_beach_tote_1795878495144.jpg';
 
 interface SeasonalSectionProps {
   onSelectSeasonal: (season: string) => void;
@@ -8,11 +9,11 @@ interface SeasonalSectionProps {
 export const SeasonalSection: React.FC<SeasonalSectionProps> = ({ onSelectSeasonal }) => {
   const seasons = [
     {
-      id: 'christmas',
-      title: 'Christmas & Holiday Magic',
-      badge: 'Festive Season',
-      tagline: 'Lace snowflakes, heirloom baubles, and miniature fir trees.',
-      image: '/images/cat_christmas_crochet.jpg',
+      id: 'summer',
+      title: 'Sunlit Summer Totes & Bags',
+      badge: 'Sunny Season',
+      tagline: 'Cotton mesh market bags, raffia beach carryalls, and daisy totes.',
+      image: raffiaBeachToteImg,
       aspect: 'col-span-1 md:col-span-2 lg:col-span-2',
     },
     {
@@ -52,7 +53,7 @@ export const SeasonalSection: React.FC<SeasonalSectionProps> = ({ onSelectSeason
             Celebrate Every Season with Crochet
           </h2>
           <p className="text-base text-[#6E535C] leading-relaxed">
-            From twinkling Christmas trees to springtime baby blooms, discover thoughtful projects tailored to life&apos;s changing rhythms.
+            From sunlit summer market bags to springtime baby blooms, discover thoughtful projects tailored to life&apos;s changing rhythms.
           </p>
         </div>
 

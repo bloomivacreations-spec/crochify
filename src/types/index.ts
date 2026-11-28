@@ -1,12 +1,12 @@
 export type DifficultyLevel = 'Beginner' | 'Easy' | 'Intermediate' | 'Advanced';
 
-export type CategoryId = 'baby-crochet' | 'amigurumi' | 'christmas-crochet' | 'tutorials' | 'free-patterns';
+export type CategoryId = 'baby-crochet' | 'amigurumi' | 'crochet-bags' | 'tutorials' | 'free-patterns';
 
 export interface Pattern {
   id: string;
   slug: string;
   title: string;
-  category: 'baby-crochet' | 'amigurumi' | 'christmas-crochet';
+  category: 'baby-crochet' | 'amigurumi' | 'crochet-bags';
   subcategory: string;
   description: string;
   fullDescription: string;
@@ -35,7 +35,7 @@ export interface Pattern {
   galleryImages: string[];
   featured?: boolean;
   trending?: boolean;
-  seasonal?: 'spring' | 'summer' | 'fall' | 'winter' | 'christmas' | 'easter' | 'halloween';
+  seasonal?: 'spring' | 'summer' | 'fall' | 'winter' | 'easter' | 'halloween';
   rating: number;
   reviewCount: number;
   pdfPageCount: number;
