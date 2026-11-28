@@ -1,23 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Heart,
-  Printer,
   ShoppingBag,
   Share2,
-  Clock,
   Sparkles,
   CheckCircle2,
   ChevronLeft,
   Layers,
-  Scissors,
   BookmarkCheck,
   FileDown,
   Check,
   Eye,
-  Info
+  Info,
+  ZoomIn,
+  X,
 } from 'lucide-react';
 import { Pattern } from '../../types';
 import { PatternCard } from './PatternCard';
+import { resolveSectionVisual } from '../../utils/patternStepImages';
 
 interface PatternDetailProps {
   pattern: Pattern;
@@ -47,6 +47,25 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
   const [purchaseSuccess, setPurchaseSuccess] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; caption: string; alt: string } | null>(null);
+  const [failedStepImages, setFailedStepImages] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+    setCompletedSteps({});
+    setCheckedMaterials({});
+    setLightboxImage(null);
+    setFailedStepImages({});
+  }, [pattern.id]);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxImage(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxImage]);
 
   const images = pattern.galleryImages.length > 0 ? pattern.galleryImages : [pattern.image];
 
@@ -402,62 +421,140 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
               </div>
             )}
 
-            {pattern.instructions.map((section, sIdx) => (
-              <div key={sIdx} className="bg-white rounded-2xl border border-[#E8BFC5]/40 p-6 sm:p-8 shadow-xs">
-                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#49343B] mb-2">
-                  {section.sectionTitle}
-                </h3>
-                {section.notes && (
-                  <p className="text-xs text-[#8E747E] italic mb-6 pb-3 border-b border-[#E8BFC5]/20">
-                    Designer note: {section.notes}
-                  </p>
-                )}
+            {pattern.instructions.map((section, sIdx) => {
+              const sectionVisual = resolveSectionVisual(pattern, sIdx);
+              const secImgKey = `sec-${sIdx}`;
+              const showSectionPhoto = !!sectionVisual.src && !failedStepImages[secImgKey];
 
-                <div className="space-y-4">
-                  {section.steps.map((step, stepIdx) => {
-                    const key = `${sIdx}-${stepIdx}`;
-                    const isDone = !!completedSteps[key];
-
-                    return (
-                      <div
-                        key={stepIdx}
-                        onClick={() => toggleStep(key)}
-                        className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 ${
-                          isDone
-                            ? 'bg-[#F8E7E9]/40 border-[#A65F73]/30 opacity-75'
-                            : 'bg-[#FFF9F7]/60 border-[#E8BFC5]/30 hover:border-[#A65F73]/50'
-                        }`}
-                      >
+              return (
+                <div key={sIdx} className="bg-white rounded-2xl border border-[#E8BFC5]/40 p-6 sm:p-8 shadow-xs">
+                  {/* Section Header + Step-by-Step Reference Visual */}
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-6 pb-6 border-b border-[#E8BFC5]/25">
+                    {showSectionPhoto && (
+                      <div className="md:col-span-5">
                         <button
                           type="button"
-                          className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                            isDone ? 'bg-[#A65F73] text-white' : 'border border-[#C98796] bg-white'
+                          onClick={() => setLightboxImage(sectionVisual)}
+                          aria-label={`Enlarge visual reference for ${section.sectionTitle}`}
+                          className="group relative w-full aspect-4/3 rounded-xl overflow-hidden border border-[#E8BFC5]/50 bg-[#FAF7F2] cursor-zoom-in block text-left"
+                        >
+                          <img
+                            src={sectionVisual.src}
+                            alt={sectionVisual.alt}
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                            onError={() =>
+                              setFailedStepImages((prev) => ({ ...prev, [secImgKey]: true }))
+                            }
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#49343B]/80 text-white text-[11px] font-medium opacity-90 group-hover:opacity-100 transition-opacity">
+                            <ZoomIn className="w-3 h-3" /> Zoom
+                          </span>
+                        </button>
+                        <p className="mt-2 text-[11px] text-[#6E535C] leading-snug">
+                          {sectionVisual.caption}
+                        </p>
+                      </div>
+                    )}
+
+                    <div className={showSectionPhoto ? 'md:col-span-7 space-y-2' : 'md:col-span-12 space-y-2'}>
+                      <div className="flex items-center gap-2 text-xs text-[#A65F73] font-semibold tabular-nums">
+                        <span>Part {String(sIdx + 1).padStart(2, '0')}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#6E535C] font-medium">
+                          {section.steps.length} {section.steps.length === 1 ? 'Step' : 'Steps'}
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#49343B] leading-snug">
+                        {section.sectionTitle}
+                      </h3>
+                      {section.notes && (
+                        <p className="text-xs sm:text-sm text-[#6E535C] leading-relaxed pt-1">
+                          <span className="font-semibold text-[#A65F73]">Designer Note:</span> {section.notes}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    {section.steps.map((step, stepIdx) => {
+                      const key = `${sIdx}-${stepIdx}`;
+                      const isDone = !!completedSteps[key];
+                      const stepImgKey = `step-${key}`;
+                      const hasStepPhoto = !!step.image && !failedStepImages[stepImgKey];
+
+                      return (
+                        <div
+                          key={stepIdx}
+                          onClick={() => toggleStep(key)}
+                          className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 ${
+                            isDone
+                              ? 'bg-[#F8E7E9]/40 border-[#A65F73]/30 opacity-75'
+                              : 'bg-[#FFF9F7]/60 border-[#E8BFC5]/30 hover:border-[#A65F73]/50'
                           }`}
                         >
-                          {isDone && <Check className="w-3.5 h-3.5" />}
-                        </button>
+                          <button
+                            type="button"
+                            className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                              isDone ? 'bg-[#A65F73] text-white' : 'border border-[#C98796] bg-white'
+                            }`}
+                          >
+                            {isDone && <Check className="w-3.5 h-3.5" />}
+                          </button>
 
-                        <div className="flex-1">
-                          <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <span className="text-xs font-semibold text-[#49343B]">
-                              {step.label}
-                            </span>
-                            {step.stitchCount && (
-                              <span className="text-[11px] font-medium text-[#A65F73] bg-[#F8E7E9] px-2 py-0.5 rounded-sm">
-                                [{step.stitchCount}]
+                          <div className="flex-1 space-y-2.5">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="text-xs font-semibold text-[#49343B]">
+                                {step.label}
                               </span>
+                              {step.stitchCount && (
+                                <span className="text-[11px] font-medium text-[#A65F73] tabular-nums shrink-0">
+                                  [{step.stitchCount}]
+                                </span>
+                              )}
+                            </div>
+                            <p className={`text-sm text-[#49343B] leading-relaxed ${isDone ? 'line-through text-[#8E747E]' : ''}`}>
+                              {step.instruction}
+                            </p>
+
+                            {hasStepPhoto && step.image && (
+                              <div
+                                className="pt-1 max-w-xs"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setLightboxImage({
+                                    src: step.image!,
+                                    caption: step.imageCaption || step.label,
+                                    alt: `${pattern.title} — ${step.label}`,
+                                  });
+                                }}
+                              >
+                                <div className="relative aspect-4/3 rounded-lg overflow-hidden border border-[#E8BFC5]/45 bg-[#FAF7F2] cursor-zoom-in">
+                                  <img
+                                    src={step.image}
+                                    alt={`${pattern.title} — ${step.label}`}
+                                    referrerPolicy="no-referrer"
+                                    loading="lazy"
+                                    onError={() =>
+                                      setFailedStepImages((prev) => ({ ...prev, [stepImgKey]: true }))
+                                    }
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                                {step.imageCaption && (
+                                  <p className="mt-1 text-[11px] text-[#6E535C]">{step.imageCaption}</p>
+                                )}
+                              </div>
                             )}
                           </div>
-                          <p className={`text-sm text-[#49343B] leading-relaxed ${isDone ? 'line-through text-[#8E747E]' : ''}`}>
-                            {step.instruction}
-                          </p>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -565,6 +662,42 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
           </div>
         )}
       </div>
+
+      {/* Step Visual Photo Lightbox Modal */}
+      {lightboxImage && (
+        <div
+          onClick={() => setLightboxImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.alt}
+          className="fixed inset-0 z-50 bg-[#3E2F35]/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#E8BFC5]/40"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxImage(null)}
+              aria-label="Close enlarged photo"
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#49343B]/85 hover:bg-[#49343B] text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="bg-[#FAF7F2] max-h-[75vh] flex items-center justify-center overflow-hidden">
+              <img
+                src={lightboxImage.src}
+                alt={lightboxImage.alt}
+                referrerPolicy="no-referrer"
+                className="w-full h-full max-h-[75vh] object-contain"
+              />
+            </div>
+            <div className="px-5 py-3.5 bg-white border-t border-[#E8BFC5]/30 text-xs sm:text-sm text-[#49343B]">
+              {lightboxImage.caption}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

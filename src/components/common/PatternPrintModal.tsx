@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Printer, Download, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Pattern } from '../../types';
 import { generatePatternPdf } from '../../utils/pdfGenerator';
+import { resolveSectionVisual } from '../../utils/patternStepImages';
 
 interface PatternPrintModalProps {
   pattern: Pattern | null;
@@ -254,34 +255,52 @@ For personal use only. Happy Crocheting!
               Written Instructions
             </h3>
 
-            {pattern.instructions.map((section, sIdx) => (
-              <div key={sIdx} className="space-y-3 print-avoid-break">
-                <h4 className="font-serif text-base font-semibold text-[#A65F73]">
-                  {section.sectionTitle}
-                </h4>
-                {section.notes && (
-                  <p className="text-xs text-[#8E747E] italic">
-                    Note: {section.notes}
-                  </p>
-                )}
-
-                <div className="space-y-2 text-xs text-[#49343B]">
-                  {section.steps.map((step, stIdx) => (
-                    <div key={stIdx} className="p-2.5 rounded-lg bg-[#FFF9F7]/50 border border-[#E8BFC5]/30 print:border-[#E8BFC5] print-avoid-break">
-                      <div className="flex items-baseline justify-between mb-0.5">
-                        <strong className="text-[#A65F73]">{step.label}</strong>
-                        {step.stitchCount && (
-                          <span className="font-mono text-[10px] text-[#6E535C]">
-                            [{step.stitchCount}]
-                          </span>
-                        )}
-                      </div>
-                      <p>{step.instruction}</p>
+            {pattern.instructions.map((section, sIdx) => {
+              const sectionVisual = resolveSectionVisual(pattern, sIdx);
+              return (
+                <div key={sIdx} className="space-y-3 print-avoid-break">
+                  <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                    <div className="w-full sm:w-44 aspect-4/3 rounded-xl overflow-hidden border border-[#E8BFC5]/50 bg-[#FAF7F2] shrink-0">
+                      <img
+                        src={sectionVisual.src}
+                        alt={sectionVisual.alt}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-                  ))}
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-serif text-base font-semibold text-[#A65F73]">
+                        {String(sIdx + 1).padStart(2, '0')}. {section.sectionTitle}
+                      </h4>
+                      {section.notes && (
+                        <p className="text-xs text-[#8E747E] italic mt-1">
+                          Note: {section.notes}
+                        </p>
+                      )}
+                      <p className="text-[11px] text-[#6E535C] mt-1">
+                        {sectionVisual.caption}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 text-xs text-[#49343B]">
+                    {section.steps.map((step, stIdx) => (
+                      <div key={stIdx} className="p-2.5 rounded-lg bg-[#FFF9F7]/50 border border-[#E8BFC5]/30 print:border-[#E8BFC5] print-avoid-break">
+                        <div className="flex items-baseline justify-between mb-0.5">
+                          <strong className="text-[#A65F73]">{step.label}</strong>
+                          {step.stitchCount && (
+                            <span className="font-mono text-[10px] text-[#6E535C]">
+                              [{step.stitchCount}]
+                            </span>
+                          )}
+                        </div>
+                        <p>{step.instruction}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Footer note on printout */}

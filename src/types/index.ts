@@ -2,6 +2,23 @@ export type DifficultyLevel = 'Beginner' | 'Easy' | 'Intermediate' | 'Advanced';
 
 export type CategoryId = 'baby-crochet' | 'amigurumi' | 'crochet-bags' | 'tutorials' | 'free-patterns';
 
+export type StepDiagramId =
+  | 'magic-ring-pull-loop'
+  | 'magic-ring-lock-chain'
+  | 'magic-ring-cinch'
+  | 'inv-dec-front-loops'
+  | 'inv-dec-draw-through'
+  | 'us-uk-stitch-chart'
+  | 'pattern-repeat-anatomy'
+  | 'blocking-bath-soak'
+  | 'blocking-towel-roll'
+  | 'yarn-carry-edge'
+  | 'v-stitch-shell-chart'
+  | 'circle-increase-math'
+  | 'square-the-circle'
+  | 'gingham-3-value'
+  | 'gingham-7x7-matrix';
+
 export interface Pattern {
   id: string;
   slug: string;
@@ -24,11 +41,15 @@ export interface Pattern {
   instructions: {
     sectionTitle: string;
     notes?: string;
+    image?: string;
+    imageCaption?: string;
     steps: {
       stepNumber?: number;
       label: string;
       instruction: string;
       stitchCount?: string;
+      image?: string;
+      imageCaption?: string;
     }[];
   }[];
   image: string;
@@ -60,6 +81,9 @@ export interface Tutorial {
     title: string;
     description: string;
     tip?: string;
+    image?: string;
+    imageCaption?: string;
+    diagramId?: StepDiagramId;
   }[];
   videoUrlPlaceholder?: string;
 }
