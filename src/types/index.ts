@@ -24,6 +24,7 @@ export interface Pattern {
   instructions: {
     sectionTitle: string;
     notes?: string;
+    sectionImage?: { src: string; alt: string; caption: string };
     steps: {
       stepNumber?: number;
       label: string;

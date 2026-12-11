@@ -4,7 +4,10 @@ import daisyGrannyBagImg from '../assets/images/daisy_granny_bag_1795878493530.j
 import wovenCrossbodyBagImg from '../assets/images/woven_crossbody_bag_1795878493467.jpg';
 import raffiaBeachToteImg from '../assets/images/raffia_beach_tote_1795878495144.jpg';
 
+import { WOODLAND_FRIENDS_CLASSIC } from './woodlandFriends';
+
 export const PATTERNS: Pattern[] = [
+  WOODLAND_FRIENDS_CLASSIC,
   {
     id: 'pat-monpetitviolon-lavender-booties',
     slug: 'lavender-petal-ribbon-crochet-baby-booties',

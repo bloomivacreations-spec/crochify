@@ -413,6 +413,13 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
                   </p>
                 )}
 
+                {section.sectionImage && (
+                  <figure className="mb-6 overflow-hidden rounded-xl border border-[#E8BFC5]/40 bg-[#FFF9F7]/60">
+                    <img src={section.sectionImage.src} alt={section.sectionImage.alt} loading="lazy" className="mx-auto block max-h-[480px] w-full object-contain" />
+                    <figcaption className="px-4 py-3 text-xs text-center italic text-[#8E747E]">{section.sectionImage.caption}</figcaption>
+                  </figure>
+                )}
+
                 <div className="space-y-4">
                   {section.steps.map((step, stepIdx) => {
                     const key = `${sIdx}-${stepIdx}`;
