@@ -209,7 +209,11 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
                 <span>{pattern.isPremium ? 'Premium Digital Pattern' : 'Free Pattern & Tutorial'}</span>
                 <span aria-hidden="true">·</span>
                 <span className="flex items-center gap-1 text-[#857279]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#789480]" /> ★ {pattern.rating} ({pattern.reviewCount} reviews)
+                  <Sparkles className="w-3.5 h-3.5 text-[#789480]" /> {pattern.testerFeedback ? (
+                    <span title="Tester feedback reported by MyCrochify">★ {pattern.testerFeedback.label} · {pattern.testerFeedback.count} testers</span>
+                  ) : (
+                    <>★ {pattern.rating} ({pattern.reviewCount} reviews)</>
+                  )}
                 </span>
               </div>
 

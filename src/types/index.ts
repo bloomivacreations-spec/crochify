@@ -39,6 +39,7 @@ export interface Pattern {
   seasonal?: 'spring' | 'summer' | 'fall' | 'winter' | 'easter' | 'halloween';
   rating: number;
   reviewCount: number;
+  testerFeedback?: { label: string; count: number };
   pdfPageCount: number;
   pdfUrl?: string;
   dateAdded: string;

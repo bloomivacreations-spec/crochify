@@ -86,7 +86,11 @@ export const PatternCard: React.FC<PatternCardProps> = ({
         <div className="pt-3 border-t border-[#E8DDD9]/50 flex items-center justify-between gap-3">
           <div className="text-xs text-[#857279] flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5 text-[#789480]" />
-            <span>★ {pattern.rating} ({pattern.reviewCount})</span>
+            {pattern.testerFeedback ? (
+              <span title="Tester feedback reported by MyCrochify">★ {pattern.testerFeedback.label} · {pattern.testerFeedback.count} testers</span>
+            ) : (
+              <span>★ {pattern.rating} ({pattern.reviewCount})</span>
+            )}
           </div>
 
           <span className="text-xs font-semibold text-[#587261] group-hover:text-[#43594B] flex items-center gap-1">

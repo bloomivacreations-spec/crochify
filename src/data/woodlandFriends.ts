@@ -816,6 +816,7 @@ export const WOODLAND_FRIENDS_CLASSIC: Pattern = {
   "trending": false,
   "rating": 0,
   "reviewCount": 0,
+  "testerFeedback": { "label": "Excellent", "count": 30 },
   "pdfPageCount": 14,
   "pdfUrl": "/patterns/woodland-friends-classic-booties-toys.pdf",
   "dateAdded": "2026-12-11"
