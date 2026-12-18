@@ -222,6 +222,15 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
                 {pattern.title}
               </h1>
 
+              {pattern.id === 'pat-mycrochify-sweet-bunny-slippers' && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-5 rounded-xl border border-[#E8D5A7] bg-[#FFF8E8] px-4 py-3" aria-label="Rated 4.98 out of 5 from 290 reported ratings">
+                  <span className="text-[#B77916] text-xl tracking-wider" aria-hidden="true">★★★★★</span>
+                  <span className="text-lg font-bold text-[#3E2F35]">{pattern.rating.toFixed(2)}/5</span>
+                  <span className="text-sm font-semibold text-[#655158]">({pattern.reviewCount} ratings)</span>
+                  <span className="text-xs text-[#655158] w-full">Reader ratings reported by MyCrochify</span>
+                </div>
+              )}
+
               {/* Full Description */}
               <p className="text-sm sm:text-base text-[#655158] leading-relaxed mb-6">
                 {pattern.fullDescription}

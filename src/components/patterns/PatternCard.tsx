@@ -76,6 +76,14 @@ export const PatternCard: React.FC<PatternCardProps> = ({
             {pattern.title}
           </h3>
 
+          {pattern.id === 'pat-mycrochify-sweet-bunny-slippers' && (
+            <div className="flex flex-wrap items-center gap-2 mb-3 text-sm font-semibold" title="Reader ratings reported by MyCrochify">
+              <span className="text-[#B77916] tracking-wider" aria-hidden="true">★★★★★</span>
+              <span className="text-[#3E2F35]">{pattern.rating.toFixed(2)}/5</span>
+              <span className="text-[#655158] text-xs">({pattern.reviewCount} ratings)</span>
+            </div>
+          )}
+
           {/* Short description */}
           <p className="text-xs text-[#655158] line-clamp-2 leading-relaxed mb-4">
             {pattern.description}
