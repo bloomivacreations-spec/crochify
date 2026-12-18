@@ -88,12 +88,12 @@ export default function App() {
       const path = window.location.pathname.replace(/\/$/, '');
       const slug = path === BUNNY_PATH
         ? 'pat-mycrochify-sweet-bunny-slippers'
-        : patternParam || (hash.startsWith('pattern/') ? hash.slice(8) : null);
+        : path === '/patterns/bear-baby-booties' ? 'bear-baby-booties' : patternParam || (hash.startsWith('pattern/') ? hash.slice(8) : null);
       if (slug) {
         const found = PATTERNS.find((p) => p.slug === slug || p.id === slug);
         if (found) {
           const cleanPath = getPatternPath(found);
-          if (cleanPath === BUNNY_PATH && window.location.pathname + window.location.search + window.location.hash !== cleanPath) {
+          if (cleanPath.startsWith('/patterns/') && window.location.pathname + window.location.search + window.location.hash !== cleanPath) {
             window.history.replaceState(null, '', cleanPath);
           }
           setSelectedPattern(found);
