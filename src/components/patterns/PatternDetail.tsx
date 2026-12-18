@@ -17,6 +17,7 @@ import {
   Info
 } from 'lucide-react';
 import { Pattern } from '../../types';
+import { getPatternUrl } from '../../utils/patternUrl';
 import { PatternCard } from './PatternCard';
 
 interface PatternDetailProps {
@@ -66,14 +67,14 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
 
   const handleShare = () => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(getPatternUrl(pattern));
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2500);
     }
   };
 
   const handlePinterestShare = () => {
-    const url = encodeURIComponent(window.location.href);
+    const url = encodeURIComponent(getPatternUrl(pattern));
     const media = encodeURIComponent(window.location.origin + pattern.image);
     const desc = encodeURIComponent(`${pattern.title} - Free & Premium Crochet Patterns on MyCrochify`);
     window.open(

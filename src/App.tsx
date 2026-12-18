@@ -23,6 +23,7 @@ import { CATEGORIES } from './data/categories';
 import { PATTERNS } from './data/patterns';
 import { TUTORIALS } from './data/tutorials';
 import { Pattern, Tutorial, CategoryId, CartItem } from './types';
+import { BUNNY_PATH, getPatternPath } from './utils/patternUrl';
 import {
   getStoredFavorites,
   saveStoredFavorites,
@@ -84,19 +85,17 @@ export default function App() {
       const categoryParam = searchParams.get('category');
       const tutorialParam = searchParams.get('tutorial');
 
-      if (patternParam) {
-        const found = PATTERNS.find((p) => p.slug === patternParam || p.id === patternParam);
-        if (found) {
-          setSelectedPattern(found);
-          setCurrentView('pattern-detail');
-          return;
-        }
-      }
-
-      if (hash.startsWith('pattern/')) {
-        const slug = hash.replace('pattern/', '');
+      const path = window.location.pathname.replace(/\/$/, '');
+      const slug = path === BUNNY_PATH
+        ? 'pat-mycrochify-sweet-bunny-slippers'
+        : patternParam || (hash.startsWith('pattern/') ? hash.slice(8) : null);
+      if (slug) {
         const found = PATTERNS.find((p) => p.slug === slug || p.id === slug);
         if (found) {
+          const cleanPath = getPatternPath(found);
+          if (cleanPath === BUNNY_PATH && window.location.pathname + window.location.search + window.location.hash !== cleanPath) {
+            window.history.replaceState(null, '', cleanPath);
+          }
           setSelectedPattern(found);
           setCurrentView('pattern-detail');
           return;
@@ -133,7 +132,7 @@ export default function App() {
       }
 
       if (!hash && !patternParam && !categoryParam && !tutorialParam) {
-        // Default to home if on root
+        setCurrentView('home');
       }
     };
 
@@ -172,14 +171,14 @@ export default function App() {
   const handleSelectPattern = (pattern: Pattern) => {
     setSelectedPattern(pattern);
     setCurrentView('pattern-detail');
-    window.location.hash = `pattern/${pattern.slug}`;
+    window.history.pushState(null, '', getPatternPath(pattern));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectTutorial = (tutorial: Tutorial) => {
     setSelectedTutorial(tutorial);
     setCurrentView('tutorial-detail');
-    window.location.hash = `tutorial/${tutorial.slug}`;
+    window.history.pushState(null, '', `/#tutorial/${tutorial.slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -187,21 +186,21 @@ export default function App() {
     if (view === 'category' && id) {
       setSelectedCategoryId(id as CategoryId);
       setCurrentView(`category-${id}`);
-      window.location.hash = `category/${id}`;
+      window.history.pushState(null, '', `/#category/${id}`);
     } else if (view === 'tutorials') {
       setCurrentView('tutorials');
-      window.location.hash = 'tutorials';
+      window.history.pushState(null, '', '/#tutorials');
     } else if (view === 'free-patterns') {
       setCurrentView('free-patterns');
-      window.location.hash = 'free-patterns';
+      window.history.pushState(null, '', '/#free-patterns');
     } else if (view === 'home') {
       setCurrentView('home');
-      window.location.hash = '';
+      window.history.pushState(null, '', '/');
     } else if (['about', 'contact', 'privacy', 'terms'].includes(view)) {
       setInfoModalType(view as 'about' | 'contact' | 'privacy' | 'terms');
     } else {
       setCurrentView(view);
-      window.location.hash = view;
+      window.history.pushState(null, '', '/#' + view);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
