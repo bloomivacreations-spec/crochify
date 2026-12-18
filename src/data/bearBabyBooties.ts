@@ -517,8 +517,9 @@ export const BEAR_BABY_BOOTIES: Pattern = {
     "/images/bear-baby-hero.jpg",
     "/images/bear-baby-steps.jpg"
   ],
-  "rating": 0,
-  "reviewCount": 0,
+  "rating": 4.99,
+  "reviewCount": 175,
+  "testerFeedback": { "label": "Reader ratings", "count": 175 },
   "pdfPageCount": 0,
   "dateAdded": "2026-12-18"
 };
