@@ -12,7 +12,10 @@ import { BEAR_BABY_BOOTIES } from './bearBabyBooties';
 
 import { PLUSH_ANIMAL_BOOTIES } from './plushAnimalBooties';
 
+import { LADYBUG_PONCHO } from './ladybugPoncho';
+
 export const PATTERNS: Pattern[] = [
+  LADYBUG_PONCHO,
   PLUSH_ANIMAL_BOOTIES,
   BEAR_BABY_BOOTIES,
   SWEET_BUNNY_SLIPPERS,

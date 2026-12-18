@@ -88,7 +88,7 @@ export default function App() {
       const path = window.location.pathname.replace(/\/$/, '');
       const slug = path === BUNNY_PATH
         ? 'pat-mycrochify-sweet-bunny-slippers'
-        : path === '/patterns/bear-baby-booties' ? 'bear-baby-booties' : path === '/patterns/plush-animal-baby-booties' ? 'plush-animal-baby-booties' : path === '/patterns/vintage-rosebud-baby-booties' ? 'vintage-rosebud-baby-booties' : patternParam || (hash.startsWith('pattern/') ? hash.slice(8) : null);
+        : path === '/patterns/bear-baby-booties' ? 'bear-baby-booties' : path === '/patterns/plush-animal-baby-booties' ? 'plush-animal-baby-booties' : path === '/patterns/vintage-rosebud-baby-booties' ? 'vintage-rosebud-baby-booties' : path === '/patterns/baby-ladybug-poncho' ? 'baby-ladybug-poncho' : patternParam || (hash.startsWith('pattern/') ? hash.slice(8) : null);
       if (slug) {
         const found = PATTERNS.find((p) => p.slug === slug || p.id === slug);
         if (found) {
