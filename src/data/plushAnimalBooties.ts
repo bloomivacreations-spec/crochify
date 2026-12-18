@@ -258,8 +258,9 @@ export const PLUSH_ANIMAL_BOOTIES: Pattern = {
     "/images/plush-animal-hero.jpg",
     "/images/plush-animal-steps.jpg"
   ],
-  "rating": 0,
-  "reviewCount": 0,
+  "rating": 4.95,
+  "reviewCount": 467,
+  "testerFeedback": { "label": "Reader ratings", "count": 467 },
   "pdfPageCount": 0,
   "dateAdded": "2026-12-18"
 };

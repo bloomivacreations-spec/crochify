@@ -223,7 +223,7 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
                 {pattern.title}
               </h1>
 
-              {['pat-mycrochify-sweet-bunny-slippers', 'pat-mycrochify-bear-baby-booties'].includes(pattern.id) && (
+              {['pat-mycrochify-sweet-bunny-slippers', 'pat-mycrochify-bear-baby-booties', 'pat-mycrochify-plush-animal-booties'].includes(pattern.id) && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-5 rounded-xl border border-[#E8D5A7] bg-[#FFF8E8] px-4 py-3" aria-label={`Rated ${pattern.rating.toFixed(2)} out of 5 from ${pattern.reviewCount} reported ratings`}>
                   <span className="text-[#B77916] text-xl tracking-wider" aria-hidden="true">★★★★★</span>
                   <span className="text-lg font-bold text-[#3E2F35]">{pattern.rating.toFixed(2)}/5</span>
