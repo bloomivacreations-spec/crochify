@@ -210,7 +210,7 @@ export const PatternDetail: React.FC<PatternDetailProps> = ({
                 <span aria-hidden="true">·</span>
                 <span className="flex items-center gap-1 text-[#857279]">
                   <Sparkles className="w-3.5 h-3.5 text-[#789480]" /> {pattern.testerFeedback ? (
-                    <span title="Tester feedback reported by MyCrochify">★ {pattern.rating.toFixed(1)} ({pattern.reviewCount} ratings)</span>
+                    <span title="Ratings reported by MyCrochify">★ {pattern.rating.toFixed(Number.isInteger(pattern.rating) ? 1 : 2)} ({pattern.reviewCount} ratings)</span>
                   ) : (
                     <>★ {pattern.rating} ({pattern.reviewCount} reviews)</>
                   )}

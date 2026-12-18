@@ -312,8 +312,9 @@ export const SWEET_BUNNY_SLIPPERS: Pattern = {
   ],
   "featured": false,
   "trending": false,
-  "rating": 0,
-  "reviewCount": 0,
+  "rating": 4.98,
+  "reviewCount": 290,
+  "testerFeedback": { "label": "Reader ratings", "count": 290 },
   "pdfPageCount": 7,
   "pdfUrl": "/patterns/sweet-bunny-baby-slippers.pdf",
   "dateAdded": "2026-12-18"
