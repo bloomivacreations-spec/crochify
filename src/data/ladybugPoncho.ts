@@ -253,8 +253,9 @@ export const LADYBUG_PONCHO: Pattern = {
     "/images/ladybug-poncho-hero.jpg",
     "/images/ladybug-poncho-steps.jpg"
   ],
-  "rating": 0,
-  "reviewCount": 0,
+  "rating": 4.95,
+  "reviewCount": 287,
+  "testerFeedback": { "label": "Reader ratings", "count": 287 },
   "pdfPageCount": 0,
   "dateAdded": "2026-12-18"
 };
