@@ -76,7 +76,7 @@ export const PatternCard: React.FC<PatternCardProps> = ({
             {pattern.title}
           </h3>
 
-          {['pat-mycrochify-sweet-bunny-slippers', 'pat-mycrochify-bear-baby-booties', 'pat-mycrochify-plush-animal-booties', 'pat-mycrochify-ladybug-poncho'].includes(pattern.id) && (
+          {['pat-mycrochify-sweet-bunny-slippers', 'pat-mycrochify-bear-baby-booties', 'pat-mycrochify-plush-animal-booties', 'pat-mycrochify-ladybug-poncho', 'pat-mycrochify-snowman-cape'].includes(pattern.id) && (
             <div className="flex flex-wrap items-center gap-2 mb-3 text-sm font-semibold" title="Reader ratings reported by MyCrochify">
               <span className="text-[#B77916] tracking-wider" aria-hidden="true">★★★★★</span>
               <span className="text-[#3E2F35]">{pattern.rating.toFixed(2)}/5</span>

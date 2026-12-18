@@ -62,8 +62,9 @@ export const SNOWMAN_CAPE: Pattern = {
   image: '/images/snowman-cape-hero.jpg',
   galleryImages: ['/images/snowman-cape-hero.jpg','/images/snowman-cape-steps.jpg'],
   seasonal: 'winter',
-  rating: 0,
-  reviewCount: 0,
+  rating: 4.95,
+  reviewCount: 197,
+  testerFeedback: { label: 'Reader ratings', count: 197 },
   pdfPageCount: 0,
   dateAdded: '2026-12-18'
 };
