@@ -10,7 +10,10 @@ import { SWEET_BUNNY_SLIPPERS } from './sweetBunnySlippers';
 
 import { BEAR_BABY_BOOTIES } from './bearBabyBooties';
 
+import { PLUSH_ANIMAL_BOOTIES } from './plushAnimalBooties';
+
 export const PATTERNS: Pattern[] = [
+  PLUSH_ANIMAL_BOOTIES,
   BEAR_BABY_BOOTIES,
   SWEET_BUNNY_SLIPPERS,
   WOODLAND_FRIENDS_CLASSIC,
