@@ -6,7 +6,10 @@ import raffiaBeachToteImg from '../assets/images/raffia_beach_tote_1795878495144
 
 import { WOODLAND_FRIENDS_CLASSIC } from './woodlandFriends';
 
+import { SWEET_BUNNY_SLIPPERS } from './sweetBunnySlippers';
+
 export const PATTERNS: Pattern[] = [
+  SWEET_BUNNY_SLIPPERS,
   WOODLAND_FRIENDS_CLASSIC,
   {
     id: 'pat-monpetitviolon-lavender-booties',
